@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="CampusFind - Sai University Lost and Found Portal. Report, search and recover lost belongings on campus.">
+
+    <title>CampusFind | Sai University</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">C</span>
+                <span>Campus<span class="logo-highlight">Find</span></span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="#recent-items">Browse Items</a>
+                <a href="report.html">Report Item</a>
+                <a href="#how-it-works">How It Works</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="login.html" class="login-btn">Log In</a>
+                <a href="register.html" class="signup-btn">Get Started</a>
+            </div>
+
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="Toggle navigation" aria-expanded="false">
+                ☰
+            </button>
+
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-tag">
+                    <span class="status-dot"></span>
+                    SAI UNIVERSITY CAMPUS COMMUNITY
+                </div>
+
+                <h1>
+                    Lost something?
+                    <br>
+                    <span>Let's bring it home.</span>
+                </h1>
+
+                <p class="hero-description">
+                    A smarter way to reconnect students with their lost
+                    belongings. Report, discover and recover items
+                    within your campus.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="report.html?type=lost" class="primary-btn">
+                        Report Lost Item →
+                    </a>
+
+                    <a href="report.html?type=found" class="secondary-btn">
+                        I Found Something
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <span>✓ Student-focused</span>
+                    <span>✓ Easy recovery</span>
+                    <span>✓ Campus community</span>
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="hero-card main-hero-card">
+                    <div class="hero-card-top">
+                        <span class="hero-card-label">CAMPUS NOTICEBOARD</span>
+                        <span class="live-indicator">LIVE</span>
+                    </div>
+
+                    <div class="hero-illustration">🎒</div>
+
+                    <h3>Every lost item deserves a second chance.</h3>
+
+                    <p>Helping students find what matters.</p>
+
+                    <div class="hero-card-bottom">
+                        <span>CampusFind Community</span>
+                        <span>✦</span>
+                    </div>
+                </div>
+
+                <div class="floating-card">
+                    <span class="floating-icon">🔍</span>
+                    <div>
+                        <strong>Find it faster</strong>
+                        <small>Search campus listings</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH SECTION -->
+        <section class="search-section">
+
+            <div class="search-heading">
+                <div>
+                    <span class="section-label">CAMPUS SEARCH</span>
+                    <h2>Looking for something?</h2>
+                </div>
+
+                <p>Search through lost and found reports.</p>
+            </div>
+
+            <form id="search-form" class="search-form">
+
+                <div class="search-input-wrapper">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="Search for wallet, phone, ID card..."
+                        aria-label="Search items"
+                    >
+                </div>
+
+                <select id="category-filter" aria-label="Filter by category">
+                    <option value="">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Documents">Documents</option>
+                    <option value="Bags">Bags</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Books">Books</option>
+                    <option value="Others">Others</option>
+                </select>
+
+                <select id="type-filter" aria-label="Filter by listing type">
+                    <option value="">Lost & Found</option>
+                    <option value="lost">Lost Items</option>
+                    <option value="found">Found Items</option>
+                </select>
+
+                <button type="submit" class="search-btn">
+                    Search →
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- RECENT ITEMS -->
+        <section class="recent-section" id="recent-items">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">CAMPUS NOTICEBOARD</span>
+                    <h2>Recently Reported Items</h2>
+                    <p>See what's been lost or found around campus.</p>
+                </div>
+
+                <a href="items.html" class="view-all">
+                    View All Items →
+                </a>
+
+            </div>
+
+
+            <div class="item-grid" id="item-grid">
+
+                <!-- Items will be loaded dynamically using JavaScript -->
+
+                <div class="loading-message" id="loading-message">
+                    Loading campus listings...
+                </div>
+
+            </div>
+
+            <div class="empty-message" id="empty-message" hidden>
+                <div>🔎</div>
+                <h3>No items found</h3>
+                <p>Try changing your search or category filters.</p>
+            </div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+        <section class="how-section" id="how-it-works">
+
+            <div class="center-heading">
+                <span class="section-label">SIMPLE PROCESS</span>
+                <h2>How CampusFind Works</h2>
+                <p>Three simple steps to reunite with your belongings.</p>
+            </div>
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+                    <div class="step-icon">📝</div>
+                    <span class="step-number">01</span>
+                    <h3>Report an Item</h3>
+                    <p>
+                        Lost something? Submit a report with the
+                        item details, location and date.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-icon">🔎</div>
+                    <span class="step-number">02</span>
+                    <h3>Search & Discover</h3>
+                    <p>
+                        Browse reported items and find possible
+                        matches with your belongings.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-icon">🤝</div>
+                    <span class="step-number">03</span>
+                    <h3>Claim & Recover</h3>
+                    <p>
+                        Submit a recovery request and verify
+                        ownership to get your item back.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALL TO ACTION -->
+        <section class="cta-section">
+
+            <div>
+                <span class="section-label">BE PART OF THE COMMUNITY</span>
+                <h2>Found something on campus?</h2>
+                <p>
+                    Your small action could make someone's day.
+                    Help return lost belongings to their owners.
+                </p>
+            </div>
+
+            <a href="report.html?type=found" class="cta-btn">
+                Report Found Item →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">C</span>
+                    <span>Campus<span class="logo-highlight">Find</span></span>
+                </a>
+
+                <p>
+                    Connecting lost belongings with their owners.
+                    Built for the Sai University community.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="index.html">Home</a>
+                <a href="items.html">Browse Items</a>
+                <a href="report.html">Report Item</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Account</h4>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+                <a href="dashboard.html">My Dashboard</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 CampusFind | Sai University</p>
+            <p>Built with care for the campus community.</p>
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="js/app.js"></script>
+
+</body>
+</html>

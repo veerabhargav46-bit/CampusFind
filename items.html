@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Browse Items | CampusFind</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                Campus<span>Find</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="items.html" class="active">Browse Items</a></li>
+                <li><a href="report.html">Report Item</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- Page Heading -->
+    <main class="items-page">
+
+        <section class="items-heading">
+
+            <h1>Lost & Found Items</h1>
+
+            <p>
+                Search for lost belongings or help someone
+                find their missing items.
+            </p>
+
+        </section>
+
+
+        <!-- Search and Filters -->
+        <section class="search-section">
+
+            <div class="search-box">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search item name or description..."
+                    aria-label="Search items"
+                >
+
+                <button type="button" id="searchButton"
+                    class="btn btn-primary">
+                    Search
+                </button>
+
+            </div>
+
+
+            <div class="filters">
+
+                <div class="form-group">
+
+                    <label for="typeFilter">Item Type</label>
+
+                    <select id="typeFilter">
+                        <option value="">All Items</option>
+                        <option value="lost">Lost Items</option>
+                        <option value="found">Found Items</option>
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="categoryFilter">Category</label>
+
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Documents">Documents</option>
+                        <option value="Bags">Bags</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Books">Books</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="locationFilter">Location</label>
+
+                    <input
+                        type="text"
+                        id="locationFilter"
+                        placeholder="Enter campus location"
+                    >
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Results Heading -->
+        <section class="results-section">
+
+            <div class="results-header">
+
+                <h2>Available Reports</h2>
+
+                <p id="resultsCount" aria-live="polite">
+                    Loading items...
+                </p>
+
+            </div>
+
+
+            <!-- Items will be displayed using JavaScript -->
+            <div id="itemsContainer" class="items-grid">
+
+                <p>Loading items...</p>
+
+            </div>
+
+
+            <!-- No Results Message -->
+            <p
+                id="noResults"
+                class="form-message"
+                style="display: none;"
+            >
+                No items found. Try changing your search filters.
+            </p>
+
+        </section>
+
+
+        <!-- Report Item Link -->
+        <section class="report-cta">
+
+            <h2>Lost Something?</h2>
+
+            <p>
+                Report your missing item so other students
+                can help you find it.
+            </p>
+
+            <a href="report.html" class="btn btn-primary">
+                Report an Item
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <p>© 2026 CampusFind | Sai University</p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script type="module" src="js/items.js"></script>
+
+</body>
+
+</html>

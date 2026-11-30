@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report an Item | CampusFind</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">Campus<span>Find</span></a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="items.html">Browse Items</a></li>
+                <li><a href="report.html" class="active">Report Item</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- Report Form Section -->
+    <main class="form-section">
+
+        <div class="form-container">
+
+            <div class="form-heading">
+                <h1>Report an Item</h1>
+                <p>
+                    Help someone recover their belongings.
+                    Fill in the details below.
+                </p>
+            </div>
+
+
+            <form id="reportForm" enctype="multipart/form-data">
+
+                <!-- Listing Type -->
+                <div class="form-group">
+                    <label for="type">Report Type *</label>
+
+                    <select id="type" name="type" required>
+                        <option value="">Select report type</option>
+                        <option value="lost">I Lost Something</option>
+                        <option value="found">I Found Something</option>
+                    </select>
+                </div>
+
+
+                <!-- Item Name -->
+                <div class="form-group">
+                    <label for="itemName">Item Name *</label>
+
+                    <input
+                        type="text"
+                        id="itemName"
+                        name="itemName"
+                        placeholder="Example: Black Wallet"
+                        minlength="2"
+                        maxlength="80"
+                        required
+                    >
+                </div>
+
+
+                <!-- Category -->
+                <div class="form-group">
+                    <label for="category">Category *</label>
+
+                    <select id="category" name="category" required>
+                        <option value="">Select category</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Documents">Documents</option>
+                        <option value="Bags">Bags</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Books">Books</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label for="description">Description *</label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="5"
+                        placeholder="Describe the item, including colour, brand and identifying details..."
+                        minlength="10"
+                        maxlength="1000"
+                        required
+                    ></textarea>
+                </div>
+
+
+                <!-- Location -->
+                <div class="form-group">
+                    <label for="location">Campus Location *</label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        placeholder="Example: Library, Block A"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+
+                <!-- Date -->
+                <div class="form-group">
+                    <label for="date">Date Lost / Found *</label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        required
+                    >
+                </div>
+
+
+                <!-- Image -->
+                <div class="form-group">
+                    <label for="image">Upload Item Image (Optional)</label>
+
+                    <input
+                        type="file"
+                        id="image"
+                        name="image"
+                        accept="image/png, image/jpeg, image/webp"
+                    >
+
+                    <small>
+                        Accepted formats: JPG, PNG and WEBP.
+                    </small>
+                </div>
+
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary">
+                    Submit Report
+                </button>
+
+                <p id="formMessage" class="form-message" aria-live="polite"></p>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 CampusFind | Sai University</p>
+    </footer>
+
+
+    <script type="module" src="js/report.js"></script>
+
+</body>
+</html>

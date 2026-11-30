@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | CampusFind</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="header">
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                Campus<span>Find</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="items.html">Browse Items</a></li>
+                <li><a href="report.html">Report Item</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li>
+                    <button id="logoutButton" class="btn btn-primary">
+                        Logout
+                    </button>
+                </li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Dashboard Main -->
+    <main class="dashboard-page">
+
+        <!-- Welcome Section -->
+        <section class="dashboard-heading">
+
+            <div>
+                <h1>Student Dashboard</h1>
+
+                <p>
+                    Welcome back,
+                    <strong id="userName">Student</strong>!
+                </p>
+
+                <p>
+                    Manage your lost and found reports
+                    from one place.
+                </p>
+            </div>
+
+            <a href="report.html" class="btn btn-primary">
+                + Report New Item
+            </a>
+
+        </section>
+
+
+        <!-- User Profile -->
+        <section class="profile-section">
+
+            <h2>My Profile</h2>
+
+            <div class="profile-card">
+
+                <div class="profile-avatar">
+                    <span id="userInitial">S</span>
+                </div>
+
+                <div class="profile-details">
+
+                    <h3 id="profileName">Student Name</h3>
+
+                    <p>
+                        Email:
+                        <span id="profileEmail">Not available</span>
+                    </p>
+
+                    <p>
+                        Student ID:
+                        <span id="profileStudentId">Not available</span>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="dashboard-stats">
+
+            <h2>My Activity</h2>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <h3 id="totalReports">0</h3>
+                    <p>Total Reports</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="lostReports">0</h3>
+                    <p>Lost Items</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="foundReports">0</h3>
+                    <p>Found Items</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="totalClaims">0</h3>
+                    <p>My Claims</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- My Reports -->
+        <section class="dashboard-content">
+
+            <div class="section-heading">
+
+                <h2>My Reported Items</h2>
+
+                <a href="items.html">Browse All Items</a>
+
+            </div>
+
+            <div id="myReports" class="items-grid">
+
+                <p>Loading your reports...</p>
+
+            </div>
+
+            <p
+                id="reportsMessage"
+                class="form-message"
+                aria-live="polite"
+            ></p>
+
+        </section>
+
+
+        <!-- My Claims -->
+        <section class="dashboard-content">
+
+            <h2>My Claims</h2>
+
+            <div id="myClaims" class="claims-container">
+
+                <p>Loading your claims...</p>
+
+            </div>
+
+            <p
+                id="claimsMessage"
+                class="form-message"
+                aria-live="polite"
+            ></p>
+
+        </section>
+
+
+        <!-- Quick Links -->
+        <section class="dashboard-content">
+
+            <h2>Quick Actions</h2>
+
+            <div class="quick-actions">
+
+                <a href="report.html" class="btn btn-primary">
+                    Report Lost / Found Item
+                </a>
+
+                <a href="items.html" class="btn btn-primary">
+                    Browse Items
+                </a>
+
+                <a href="index.html" class="btn btn-primary">
+                    Back to Home
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <p>© 2026 CampusFind | Sai University</p>
+
+        <p>Helping students find what matters.</p>
+
+    </footer>
+
+
+    <!-- Dashboard JavaScript -->
+    <script type="module" src="js/dashboard.js"></script>
+
+</body>
+
+</html>
