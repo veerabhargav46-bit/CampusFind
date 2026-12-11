@@ -1,5 +1,5 @@
-
-const API_URL = "http://localhost:5000/api";
+﻿
+const API_URL = "/api";
 
 // Get login token
 const token = localStorage.getItem("token");
@@ -196,3 +196,4 @@ if (token) {
     loadClaims();
     loadUsers();
 }
+

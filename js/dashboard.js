@@ -1,138 +1,175 @@
+﻿
+import {
+    getCurrentUser,
+    isLoggedIn,
+    logoutUser
+} from "./api.js";
 
-const API_URL = "http://localhost:5000/api";
-
+const API_URL = "/api";
 const token = localStorage.getItem("token");
+const user = getCurrentUser();
 
-// Check login
-if (!token) {
-    alert("Please login first!");
-    window.location.href = "login.html";
+// Update HTML text
+function setText(id, value) {
+    const element = document.getElementById(id);
+
+    if (element) {
+        element.textContent = value;
+    }
 }
 
-// Fetch API data
+// Load student profile
+function loadProfile() {
+    const name = user.name || "Student";
+
+    setText("userName", name);
+    setText("profileName", name);
+    setText("profileEmail", user.email || "Not available");
+    setText("profileStudentId", user.studentId || "Not available");
+    setText("userInitial", name.charAt(0).toUpperCase());
+}
+
+// Fetch backend data
 async function fetchData(endpoint) {
     const response = await fetch(`${API_URL}${endpoint}`, {
         headers: {
-            "Authorization": `Bearer ${token}`,
+            Authorization: `Bearer ${token}`,
             "Content-Type": "application/json"
         }
     });
 
+    const contentType = response.headers.get("content-type") || "";
+
+    if (!contentType.includes("application/json")) {
+        throw new Error(`API error: ${response.status}`);
+    }
+
     const data = await response.json();
 
     if (!response.ok) {
-        throw new Error(data.message || "Something went wrong");
+        throw new Error(data.message || "Request failed.");
     }
 
     return data;
 }
 
-// Load items reported by the logged-in user
-async function loadMyItems() {
-    const container = document.getElementById("myItems");
+// Create dashboard card
+function createCard(title, details, status) {
+    const card = document.createElement("div");
+    card.className = "dashboard-item-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+
+    const description = document.createElement("p");
+    description.textContent = details;
+
+    const statusText = document.createElement("p");
+    statusText.textContent = status;
+
+    card.append(heading, description, statusText);
+
+    return card;
+}
+
+// Load reported items
+async function loadMyReports() {
+    const container = document.getElementById("myReports");
 
     try {
         const data = await fetchData("/items");
 
-        const myItems = data.items.filter(item => {
-            const reportedBy = item.reportedBy;
+        const userId = user.id || user._id;
 
-            return reportedBy &&
-                (reportedBy._id === getUserId() ||
-                 reportedBy === getUserId());
+        const reports = (data.items || []).filter(item => {
+            const reporter = item.reportedBy;
+            const reporterId = reporter?._id || reporter;
+
+            return reporterId &&
+                String(reporterId) === String(userId);
         });
+
+        // Update statistics
+        setText("totalReports", reports.length);
+
+        setText("lostReports",
+            reports.filter(item => item.type === "Lost").length
+        );
+
+        setText("foundReports",
+            reports.filter(item => item.type === "Found").length
+        );
 
         container.innerHTML = "";
 
-        if (myItems.length === 0) {
-            container.textContent = "You have not reported any items yet.";
+        if (reports.length === 0) {
+            container.textContent =
+                "You have not reported any items yet.";
             return;
         }
 
-        myItems.forEach(item => {
-            const card = document.createElement("div");
+        reports.forEach(item => {
+            const card = createCard(
+                item.title,
+                `${item.type} | ${item.category} | ${item.location}`,
+                `Status: ${item.status}`
+            );
 
-            const title = document.createElement("h3");
-            title.textContent = item.title;
-
-            const details = document.createElement("p");
-            details.textContent =
-                `${item.type} | ${item.category} | ${item.location}`;
-
-            const status = document.createElement("p");
-            status.textContent = `Status: ${item.status}`;
-
-            card.append(title, details, status);
             container.appendChild(card);
         });
 
     } catch (error) {
         container.textContent = error.message;
-        console.error(error);
+        console.error("Reports error:", error);
     }
 }
 
-// Get logged-in user's ID
-function getUserId() {
-    try {
-        const user = JSON.parse(localStorage.getItem("user"));
-        return user?._id || user?.id || user?.userId || null;
-    } catch (error) {
-        return null;
-    }
-}
-
-// Load claims submitted by the logged-in user
+// Load student claims
 async function loadMyClaims() {
     const container = document.getElementById("myClaims");
 
     try {
         const data = await fetchData("/claims/my-claims");
+        const claims = data.claims || [];
+
+        setText("totalClaims", claims.length);
 
         container.innerHTML = "";
 
-        if (data.claims.length === 0) {
-            container.textContent = "You have not submitted any claims yet.";
+        if (claims.length === 0) {
+            container.textContent =
+                "You have not submitted any claims yet.";
             return;
         }
 
-        data.claims.forEach(claim => {
-            const card = document.createElement("div");
+        claims.forEach(claim => {
+            const card = createCard(
+                claim.item?.title || "Item unavailable",
+                claim.message || "No message",
+                `Claim Status: ${claim.status}`
+            );
 
-            const title = document.createElement("h3");
-            title.textContent = claim.item
-                ? claim.item.title
-                : "Item unavailable";
-
-            const message = document.createElement("p");
-            message.textContent = `Message: ${claim.message || "No message"}`;
-
-            const status = document.createElement("p");
-            status.textContent = `Claim Status: ${claim.status}`;
-
-            card.append(title, message, status);
             container.appendChild(card);
         });
 
     } catch (error) {
         container.textContent = error.message;
-        console.error(error);
+        console.error("Claims error:", error);
     }
 }
 
-// Logout
-const logoutBtn = document.getElementById("logoutBtn");
+// Logout button
+const logoutButton = document.getElementById("logoutButton");
 
-if (logoutBtn) {
-    logoutBtn.addEventListener("click", () => {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
-        window.location.href = "login.html";
-    });
+if (logoutButton) {
+    logoutButton.addEventListener("click", logoutUser);
 }
 
-// Load dashboard data
-if (token) {
-    loadMyItems();
+// Initialize dashboard
+if (!isLoggedIn() || !user) {
+    logoutUser();
+} else {
+    loadProfile();
+    loadMyReports();
     loadMyClaims();
 }

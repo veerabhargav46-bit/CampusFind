@@ -1,8 +1,10 @@
-require("dotenv").config();
+
+require("dotenv").config({ quiet: true });
 
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
+const path = require("path");
 
 // Import routes
 const userRoutes = require("./userroute");
@@ -17,10 +19,51 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Home route
+// Frontend directory
+const frontend = path.join(__dirname, "..");
+
+// Frontend JavaScript files
+const scripts = [
+    "admin.js",
+    "api.js",
+    "app.js",
+    "dashboard.js",
+    "dashbord.js",
+    "item.js",
+    "login.js",
+    "register.js",
+    "report.js"
+];
+
+scripts.forEach(file => {
+    app.get("/js/" + file, (req, res) => {
+        res.sendFile(path.join(frontend, "js", file));
+    });
+});
+
+// CSS file
+app.get("/style.css", (req, res) => {
+    res.sendFile(path.join(frontend, "style.css"));
+});
+
+// Homepage
 app.get("/", (req, res) => {
-    res.json({
-        message: "CampusFind Backend is running successfully!"
+    res.sendFile(path.join(frontend, "index.html"));
+});
+
+// HTML pages
+const pages = [
+    "index.html",
+    "login.html",
+    "register.html",
+    "dashboard.html",
+    "items.html",
+    "report.html"
+];
+
+pages.forEach(page => {
+    app.get("/" + page, (req, res) => {
+        res.sendFile(path.join(frontend, page));
     });
 });
 
@@ -32,38 +75,34 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-// Connect API routes
+// API routes
 app.use("/api/users", userRoutes);
 app.use("/api/items", itemRoutes);
 app.use("/api/claims", claimRoutes);
 app.use("/api/admin", adminRoutes);
 
 // Server port
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5500;
 
 // Start server
 async function startServer() {
     try {
         if (!process.env.MONGODB_URI) {
-            throw new Error("MONGODB_URI is missing in .env");
+            throw new Error("MONGODB_URI is missing");
         }
 
         if (!process.env.JWT_SECRET) {
-            throw new Error("JWT_SECRET is missing in .env");
+            throw new Error("JWT_SECRET is missing");
         }
 
         await mongoose.connect(process.env.MONGODB_URI);
 
-        console.log("MongoDB connected successfully!");
-
-        app.listen(PORT, () => {
-            console.log(
-                `CampusFind server running at http://localhost:${PORT}`
-            );
+        app.listen(PORT, "0.0.0.0", () => {
+            console.log(`http://localhost:${PORT}`);
         });
 
     } catch (error) {
-        console.error("Server startup error:", error.message);
+        console.error("Server error:", error.message);
         process.exit(1);
     }
 }

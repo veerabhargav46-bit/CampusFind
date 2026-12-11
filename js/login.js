@@ -1,77 +1,49 @@
+
 import { loginUser, isLoggedIn } from "./api.js";
 
-// Get HTML elements
 const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
 
-// If user is already logged in, open dashboard
 if (isLoggedIn()) {
     window.location.href = "dashboard.html";
 }
 
-// Display messages
 function showMessage(message, isError = false) {
     loginMessage.textContent = message;
     loginMessage.style.color = isError ? "red" : "green";
 }
 
-// Handle login form submission
-loginForm.addEventListener("submit", async function (event) {
-
-    // Prevent page refresh
+loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    // Get user input
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
 
-    // Basic validation
     if (!email || !password) {
-        showMessage("Please enter your email and password.", true);
+        showMessage("Enter your email and password.", true);
         return;
     }
 
-    // Get login button
-    const loginButton = loginForm.querySelector(
-        'button[type="submit"]'
-    );
+    const button = loginForm.querySelector('button[type="submit"]');
 
     try {
+        button.disabled = true;
+        button.textContent = "Logging in...";
 
-        // Disable button during login
-        loginButton.disabled = true;
-        loginButton.textContent = "Logging in...";
+        const result = await loginUser({ email, password });
 
-        showMessage("Checking your details...");
+        showMessage(result.message || "Login successful!");
 
-        // Call login API
-        const result = await loginUser(email, password);
-
-        // Show success message
-        showMessage(
-            result.message || "Login successful!"
-        );
-
-        // Redirect to dashboard
-        setTimeout(function () {
+        setTimeout(() => {
             window.location.href = "dashboard.html";
         }, 1000);
 
     } catch (error) {
-
-        console.error("Login error:", error);
-
-        showMessage(
-            error.message || "Invalid email or password.",
-            true
-        );
+        console.error(error);
+        showMessage(error.message || "Login failed.", true);
 
     } finally {
-
-        // Enable button again
-        loginButton.disabled = false;
-        loginButton.textContent = "Login";
-
+        button.disabled = false;
+        button.textContent = "Login";
     }
-
 });
